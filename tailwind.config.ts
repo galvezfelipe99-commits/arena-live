@@ -14,6 +14,10 @@ const config: Config = {
         surface: "#F8F9FA",
       },
       keyframes: {
+        slideIn: {
+          "0%": { opacity: "0", transform: "translateX(-12px)", backgroundColor: "#ECFDF5" },
+          "100%": { opacity: "1", transform: "translateX(0)" },
+        },
         pop: {
           "0%": { transform: "scale(1)" },
           "40%": { transform: "scale(1.15)", color: "#3ECF8E" },
@@ -26,6 +30,7 @@ const config: Config = {
         },
       },
       animation: {
+        slideIn: "slideIn 450ms ease-out",
         pop: "pop 600ms ease-out",
         floatUp: "floatUp 1600ms ease-out forwards",
       },

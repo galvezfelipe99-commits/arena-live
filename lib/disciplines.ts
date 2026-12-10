@@ -18,6 +18,10 @@ export const DISCIPLINES: Record<string, { label: string; config: EventConfig }>
     label: "Deportes",
     config: { criteria: ["Puntos"], max_score: 100, format: "partido" },
   },
+  esports: {
+    label: "Esports",
+    config: { criteria: ["Rondas ganadas"], max_score: 13, format: "equipos" },
+  },
 };
 
 export function disciplineLabel(key: string): string {

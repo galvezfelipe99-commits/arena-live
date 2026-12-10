@@ -20,6 +20,7 @@ export interface Competitor {
   event_id: string;
   name: string;
   alias: string | null;
+  country?: string | null;
   metadata: Record<string, unknown> | null;
   created_at: string;
 }

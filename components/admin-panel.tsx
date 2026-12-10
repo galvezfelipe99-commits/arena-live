@@ -87,7 +87,7 @@ export function AdminPanel() {
   useEffect(() => {
     if (!isSupabaseConfigured || !eventId) return;
     const channel = supabase
-      .channel(`admin-matches-${eventId}`)
+      .channel(`admin-matches-${eventId}-${Math.random().toString(36).slice(2)}`)
       .on("postgres_changes", { event: "*", schema: "public", table: "matches", filter: `event_id=eq.${eventId}` }, () =>
         void loadEventData(eventId),
       )
@@ -200,14 +200,14 @@ export function AdminPanel() {
             Un mismo esquema para cualquier disciplina: cambia criterios y escala sin tocar la base de datos.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex w-full items-center gap-2 sm:w-auto">
           <Select
             value={isNew ? "" : eventId}
             onChange={(e) => {
               setIsNew(false);
               setEventId(e.target.value);
             }}
-            className="w-64"
+            className="min-w-0 flex-1 sm:w-64 sm:flex-none"
           >
             {isNew && <option value="">Nuevo evento…</option>}
             {events.map((e) => (
@@ -240,7 +240,7 @@ export function AdminPanel() {
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         {/* ---- Evento / Disciplina ---- */}
         <Card className="h-fit">
           <CardHeader>

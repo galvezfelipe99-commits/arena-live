@@ -47,9 +47,10 @@ export function LiveScoreboard() {
   useEffect(() => {
     if (!isSupabaseConfigured) return;
     void loadActive();
+    let active = true;
 
     const channel = supabase
-      .channel("scoreboard")
+      .channel(`scoreboard-${Math.random().toString(36).slice(2)}`)
       .on("postgres_changes", { event: "*", schema: "public", table: "matches" }, () => {
         void loadActive();
       })
@@ -58,11 +59,13 @@ export function LiveScoreboard() {
         if (row?.match_id && row.match_id === matchIdRef.current) void loadVotes(row.match_id);
       })
       .subscribe((status) => {
+        if (!active) return;
         if (status === "SUBSCRIBED") setRt("live");
         else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") setRt("offline");
       });
 
     return () => {
+      active = false;
       void supabase.removeChannel(channel);
     };
   }, [loadActive, loadVotes]);

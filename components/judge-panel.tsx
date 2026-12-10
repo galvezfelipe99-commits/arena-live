@@ -49,14 +49,17 @@ export function JudgePanel() {
   useEffect(() => {
     if (!isSupabaseConfigured) return;
     void loadMatches();
+    let active = true;
     const channel = supabase
-      .channel("judge-matches")
+      .channel(`judge-matches-${Math.random().toString(36).slice(2)}`)
       .on("postgres_changes", { event: "*", schema: "public", table: "matches" }, () => void loadMatches())
       .subscribe((status) => {
+        if (!active) return;
         if (status === "SUBSCRIBED") setRt("live");
         else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") setRt("offline");
       });
     return () => {
+      active = false;
       void supabase.removeChannel(channel);
     };
   }, [loadMatches]);

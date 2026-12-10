@@ -12,8 +12,9 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Arena Live — Votación en tiempo real",
-  description: "Gestión y votación en vivo para cualquier competencia, impulsado por Supabase Realtime.",
+  title: "Arena Live — Marcador y votación de jurados en tiempo real",
+  description:
+    "Los jurados votan desde el celular y el marcador se actualiza al instante con Supabase Realtime. Para batallas de freestyle, debates, hackathons o deportes.",
 };
 
 export const viewport: Viewport = {

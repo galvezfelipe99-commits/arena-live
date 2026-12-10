@@ -84,6 +84,11 @@ export function LiveScoreboard() {
 
   return (
     <div className="space-y-6">
+      <p className="rounded-lg border border-zinc-200 bg-surface px-4 py-2.5 text-sm text-zinc-700">
+        <span className="font-semibold text-zinc-950">Arena Live:</span> los jurados votan desde su celular en{" "}
+        <a href="/judge" className="font-semibold underline underline-offset-2">/judge</a> y este marcador se actualiza al
+        instante con Supabase Realtime. Sirve para freestyle, debates, hackathons o deportes.
+      </p>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
           <p className="text-sm font-medium text-zinc-500">{match?.event?.name ?? "Marcador en vivo"}</p>

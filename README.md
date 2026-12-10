@@ -7,6 +7,7 @@ Plataforma de gestión y votación **en tiempo real** para competencias, constru
 | Ruta     | Qué hace |
 | -------- | -------- |
 | `/`      | Marcador en vivo: batalla activa, puntajes que se actualizan solos con Realtime, votos por jurado. |
+| `/vote`  | Voto del público: un toque por persona y batalla (QR en el marcador); barra en vivo en la pantalla grande. |
 | `/judge` | Panel de jurado (mobile-first): elige la batalla, puntúa por criterio y envía. Corregir el voto lo sobrescribe (upsert). |
 | `/admin` | Crea eventos, cambia la disciplina y sus criterios, agrega competidores, crea batallas y decide cuál está EN VIVO. |
 

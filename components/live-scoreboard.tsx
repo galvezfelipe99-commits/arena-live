@@ -11,6 +11,7 @@ import type { Competitor, MatchWithRelations, RealtimeState, Vote } from "@/lib/
 import { cn } from "@/lib/utils";
 import { Badge, Card, CardContent, CardHeader, CardTitle, LiveBadge, StatusBadge } from "./ui";
 import { SetupNotice } from "./setup-notice";
+import { MatchHistory } from "./match-history";
 
 export function LiveScoreboard() {
   const [match, setMatch] = useState<MatchWithRelations | null>(null);
@@ -173,6 +174,8 @@ export function LiveScoreboard() {
           </Card>
         </>
       )}
+
+      {!loading && <MatchHistory />}
     </div>
   );
 }

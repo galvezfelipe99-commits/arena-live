@@ -68,7 +68,10 @@ export function BracketView() {
       const k = stageOf(m.round);
       map.set(k, [...(map.get(k) ?? []), m]);
     }
-    return [...map.entries()];
+    return [...map.entries()].map(
+      ([k, list]) =>
+        [k, [...list].sort((x, y) => x.round.localeCompare(y.round, "es", { numeric: true }))] as const,
+    );
   }, [matches]);
 
   if (!isSupabaseConfigured) return <SetupNotice />;

@@ -13,6 +13,22 @@ const config: Config = {
         },
         surface: "#F8F9FA",
       },
+      keyframes: {
+        pop: {
+          "0%": { transform: "scale(1)" },
+          "40%": { transform: "scale(1.15)", color: "#3ECF8E" },
+          "100%": { transform: "scale(1)" },
+        },
+        floatUp: {
+          "0%": { opacity: "0", transform: "translateY(8px)" },
+          "20%": { opacity: "1", transform: "translateY(0)" },
+          "100%": { opacity: "0", transform: "translateY(-28px)" },
+        },
+      },
+      animation: {
+        pop: "pop 600ms ease-out",
+        floatUp: "floatUp 1600ms ease-out forwards",
+      },
       fontFamily: {
         sans: ["var(--font-inter)", "ui-sans-serif", "system-ui", "sans-serif"],
         display: ["var(--font-jakarta)", "var(--font-inter)", "ui-sans-serif", "sans-serif"],

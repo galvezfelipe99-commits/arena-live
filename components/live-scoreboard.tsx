@@ -184,6 +184,17 @@ function CompetitorScore({
   pct: number;
   leading: boolean;
 }) {
+  const prev = useRef<{ id: string | undefined; score: number }>({ id: competitor?.id, score });
+  const [bump, setBump] = useState<{ key: number; delta: number } | null>(null);
+
+  useEffect(() => {
+    const p = prev.current;
+    if (p.id === competitor?.id && score !== p.score) {
+      setBump({ key: Date.now(), delta: score - p.score });
+    }
+    prev.current = { id: competitor?.id, score };
+  }, [score, competitor?.id]);
+
   return (
     <Card className={cn("relative overflow-hidden", leading && "border-brand ring-1 ring-brand")}>
       <CardContent className="flex flex-col gap-4 p-6">
@@ -200,7 +211,25 @@ function CompetitorScore({
             </Badge>
           )}
         </div>
-        <p className="font-display text-6xl font-extrabold tabular-nums tracking-tight sm:text-7xl">{score}</p>
+        <div className="relative flex items-end gap-3">
+          <p
+            key={bump?.key ?? 0}
+            className={cn(
+              "origin-left font-display text-6xl font-extrabold tabular-nums tracking-tight sm:text-7xl",
+              bump && "animate-pop",
+            )}
+          >
+            {score}
+          </p>
+          {bump && (
+            <span
+              key={`d-${bump.key}`}
+              className="mb-3 animate-floatUp rounded-full bg-brand px-2.5 py-0.5 font-display text-lg font-extrabold text-zinc-950"
+            >
+              {bump.delta > 0 ? `+${bump.delta}` : bump.delta}
+            </span>
+          )}
+        </div>
         <div className="h-2 w-full overflow-hidden rounded-full bg-zinc-200">
           <div
             className={cn("h-full rounded-full transition-all duration-500", leading ? "bg-brand" : "bg-zinc-950")}

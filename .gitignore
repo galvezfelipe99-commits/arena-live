@@ -25,3 +25,5 @@ yarn-error.log*
 
 # deno
 deno.lock
+.vercel
+.env*

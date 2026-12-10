@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background: #ffffff;
+  color: #09090b;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+input[type="range"] {
+  accent-color: #3ecf8e;
+}

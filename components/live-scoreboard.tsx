@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Crown, Swords, Users } from "lucide-react";
+import { Crown, Heart, Swords, Users } from "lucide-react";
+import { QRCodeSVG } from "qrcode.react";
+import { useAudienceTally } from "@/lib/audience";
 import { MATCH_SELECT, isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { disciplineLabel, normalizeConfig } from "@/lib/disciplines";
 import { tallyVotes } from "@/lib/scoring";
@@ -131,6 +133,8 @@ export function LiveScoreboard() {
             <CompetitorScore competitor={b} score={scoreB} pct={scoreB / maxPossible} leading={leader === b?.id} />
           </div>
 
+          <AudiencePanel matchId={match.id} a={a} b={b} />
+
           <Card>
             <CardHeader className="flex-row items-center justify-between">
               <CardTitle className="flex items-center gap-2">
@@ -170,6 +174,59 @@ export function LiveScoreboard() {
         </>
       )}
     </div>
+  );
+}
+
+function AudiencePanel({ matchId, a, b }: { matchId: string; a: Competitor | null; b: Competitor | null }) {
+  const { counts, total } = useAudienceTally(matchId);
+  const [voteUrl, setVoteUrl] = useState("");
+  useEffect(() => setVoteUrl(`${window.location.origin}/vote`), []);
+
+  const nA = a ? counts[a.id] ?? 0 : 0;
+  const nB = b ? counts[b.id] ?? 0 : 0;
+  const pctA = total ? Math.round((nA / total) * 100) : 50;
+  const pctB = total ? 100 - pctA : 50;
+
+  return (
+    <Card>
+      <CardContent className="grid items-center gap-5 p-5 sm:grid-cols-[1fr_auto]">
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <CardTitle className="flex items-center gap-2">
+              <Heart className="h-4 w-4" /> Voto del público
+            </CardTitle>
+            <span className="text-xs font-semibold tabular-nums text-zinc-500">
+              {total} {total === 1 ? "voto" : "votos"}
+            </span>
+          </div>
+          <div className="flex h-10 w-full overflow-hidden rounded-lg border border-zinc-200 bg-white text-sm font-bold">
+            <div
+              className="flex items-center bg-zinc-950 px-3 text-white transition-all duration-500"
+              style={{ width: `${Math.max(pctA, 12)}%` }}
+            >
+              <span className="truncate">{a?.name} {pctA}%</span>
+            </div>
+            <div
+              className="flex items-center justify-end bg-brand px-3 text-zinc-950 transition-all duration-500"
+              style={{ width: `${Math.max(pctB, 12)}%` }}
+            >
+              <span className="truncate">{pctB}% {b?.name}</span>
+            </div>
+          </div>
+          <p className="text-xs text-zinc-500">
+            No suma al puntaje de los jurados: es el termómetro de la sala, en tiempo real.
+          </p>
+        </div>
+        {voteUrl && (
+          <div className="flex items-center gap-3 sm:flex-col sm:gap-1.5">
+            <div className="rounded-lg border border-zinc-200 bg-white p-2">
+              <QRCodeSVG value={voteUrl} size={104} fgColor="#09090b" bgColor="#ffffff" />
+            </div>
+            <span className="text-xs font-semibold text-zinc-700">Escanea y vota</span>
+          </div>
+        )}
+      </CardContent>
+    </Card>
   );
 }
 

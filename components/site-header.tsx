@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Gavel, LayoutDashboard, Radio, Trophy } from "lucide-react";
+import { Gavel, Heart, LayoutDashboard, Radio, Trophy } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const links = [
   { href: "/", label: "Marcador", icon: Radio },
+  { href: "/vote", label: "Votar", icon: Heart },
   { href: "/judge", label: "Jurado", icon: Gavel },
   { href: "/admin", label: "Admin", icon: LayoutDashboard },
 ];

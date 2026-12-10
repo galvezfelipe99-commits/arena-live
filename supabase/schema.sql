@@ -73,6 +73,21 @@ create index if not exists votes_match_id_idx on public.votes(match_id);
 create index if not exists votes_competitor_id_idx on public.votes(competitor_id);
 
 -- ---------------------------------------------------------------------
+-- AUDIENCE_VOTES: voto del público (1 por persona y batalla, cambiable).
+-- voter_id es un id anónimo guardado en el navegador del votante.
+-- ---------------------------------------------------------------------
+create table if not exists public.audience_votes (
+  id             uuid primary key default gen_random_uuid(),
+  match_id       uuid not null references public.matches(id) on delete cascade,
+  competitor_id  uuid not null references public.competitors(id) on delete cascade,
+  voter_id       text not null check (char_length(voter_id) between 8 and 64),
+  created_at     timestamptz not null default now(),
+  constraint audience_votes_one_per_voter unique (match_id, voter_id)
+);
+create index if not exists audience_votes_match_id_idx on public.audience_votes(match_id);
+create index if not exists audience_votes_competitor_id_idx on public.audience_votes(competitor_id);
+
+-- ---------------------------------------------------------------------
 -- updated_at automático
 -- ---------------------------------------------------------------------
 create or replace function public.set_updated_at()
@@ -99,9 +114,16 @@ create trigger votes_set_updated_at before update on public.votes
 -- ---------------------------------------------------------------------
 alter table public.matches replica identity full;
 alter table public.votes   replica identity full;
+alter table public.audience_votes replica identity full;
 
 do $$
 begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'audience_votes'
+  ) then
+    alter publication supabase_realtime add table public.audience_votes;
+  end if;
   if not exists (
     select 1 from pg_publication_tables
     where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'matches'
@@ -125,15 +147,16 @@ alter table public.events      enable row level security;
 alter table public.competitors enable row level security;
 alter table public.matches     enable row level security;
 alter table public.votes       enable row level security;
+alter table public.audience_votes enable row level security;
 
 grant usage on schema public to anon, authenticated;
-grant select, insert, update on public.events, public.competitors, public.matches, public.votes to anon, authenticated;
+grant select, insert, update on public.events, public.competitors, public.matches, public.votes, public.audience_votes to anon, authenticated;
 
 do $$
 declare
   t text;
 begin
-  foreach t in array array['events', 'competitors', 'matches', 'votes'] loop
+  foreach t in array array['events', 'competitors', 'matches', 'votes', 'audience_votes'] loop
     execute format('drop policy if exists "demo_select_%1$s" on public.%1$I', t);
     execute format('drop policy if exists "demo_insert_%1$s" on public.%1$I', t);
     execute format('drop policy if exists "demo_update_%1$s" on public.%1$I', t);

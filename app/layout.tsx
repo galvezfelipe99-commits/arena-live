@@ -18,10 +18,47 @@ const chakra = Chakra_Petch({
 });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", weight: ["500", "700"], display: "swap" });
 
+const SITE_URL = "https://arena-live-ruddy.vercel.app";
+const DESCRIPTION =
+  "Plataforma para organizar competencias en vivo de cualquier disciplina: configura criterios, los jurados votan en tiempo real y las llaves y el ranking mundial se arman solos. Hecha con Next.js y Supabase Realtime.";
+
 export const metadata: Metadata = {
-  title: "ARENA OS — Organiza cualquier competencia. En vivo.",
-  description:
-    "Crea tu torneo de cualquier disciplina, configura criterios, los jurados votan en vivo y las llaves y el ranking mundial se arman solos. Con Supabase Realtime.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "ARENA OS — Organiza cualquier competencia. En vivo.",
+    template: "%s — ARENA OS",
+  },
+  description: DESCRIPTION,
+  applicationName: "ARENA OS",
+  keywords: [
+    "ARENA OS",
+    "Arena Live",
+    "torneos en vivo",
+    "votación de jurados en tiempo real",
+    "marcador en vivo",
+    "ranking de competencias",
+    "llaves de torneo",
+    "Supabase Realtime",
+    "Supabase Builder Day",
+    "Next.js",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "ARENA OS",
+    locale: "es_CL",
+    title: "ARENA OS — Organiza cualquier competencia. En vivo.",
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ARENA OS — Organiza cualquier competencia. En vivo.",
+    description: DESCRIPTION,
+  },
+  robots: { index: true, follow: true },
+  // Código de Google Search Console: se define en Vercel como GOOGLE_SITE_VERIFICATION.
+  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
 };
 
 export const viewport: Viewport = {

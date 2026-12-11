@@ -20,9 +20,9 @@ interface Standing {
 }
 
 const MEDALS = [
-  { label: "1°", ring: "ring-amber-400", bg: "bg-amber-50", bar: "bg-amber-400", text: "text-amber-700", h: "h-36 sm:h-44" },
-  { label: "2°", ring: "ring-zinc-400", bg: "bg-zinc-100", bar: "bg-zinc-400", text: "text-zinc-600", h: "h-28 sm:h-32" },
-  { label: "3°", ring: "ring-orange-400", bg: "bg-orange-50", bar: "bg-orange-400", text: "text-orange-700", h: "h-20 sm:h-24" },
+  { label: "1°", ring: "ring-gold", bg: "bg-gradient-to-b from-gold/25 to-gold/5 shadow-[0_0_40px_rgba(229,184,75,0.25)]", bar: "bg-gold", text: "text-gold", h: "h-36 sm:h-44" },
+  { label: "2°", ring: "ring-slate-300", bg: "bg-gradient-to-b from-slate-300/15 to-transparent", bar: "bg-slate-300", text: "text-slate-200", h: "h-28 sm:h-32" },
+  { label: "3°", ring: "ring-orange-400", bg: "bg-gradient-to-b from-orange-500/20 to-transparent", bar: "bg-orange-400", text: "text-orange-400", h: "h-20 sm:h-24" },
 ];
 
 export function WorldRanking() {
@@ -190,9 +190,9 @@ export function WorldRanking() {
                       <span
                         className={cn(
                           "inline-flex h-7 w-7 items-center justify-center rounded-md font-display text-sm font-extrabold",
-                          i === 0 && "bg-amber-100 text-amber-800",
-                          i === 1 && "bg-zinc-200 text-zinc-700",
-                          i === 2 && "bg-orange-100 text-orange-800",
+                          i === 0 && "bg-gold/20 text-gold",
+                          i === 1 && "bg-slate-300/15 text-slate-200",
+                          i === 2 && "bg-orange-500/20 text-orange-400",
                           i > 2 && "text-zinc-500",
                         )}
                       >

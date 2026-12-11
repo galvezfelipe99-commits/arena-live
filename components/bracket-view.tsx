@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { GitFork } from "lucide-react";
+import { toast } from "sonner";
 import { MATCH_SELECT, isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { disciplineLabel } from "@/lib/disciplines";
 import { tallyVotes } from "@/lib/scoring";
@@ -74,6 +75,28 @@ export function BracketView() {
     );
   }, [matches]);
 
+  async function closeAndAdvance(m: MatchWithRelations, col: number, idx: number) {
+    const t = tallyVotes(votes.filter((v) => v.match_id === m.id)).totals;
+    const sa = m.competitor_a ? t[m.competitor_a.id] ?? 0 : 0;
+    const sb = m.competitor_b ? t[m.competitor_b.id] ?? 0 : 0;
+    if (sa === sb) {
+      toast.error("Empate: no se puede cerrar todavía", { description: "Falta al menos un voto que desempate." });
+      return;
+    }
+    const winner = sa > sb ? m.competitor_a : m.competitor_b;
+    const { error } = await supabase.from("matches").update({ status: "finished" }).eq("id", m.id);
+    if (error) return void toast.error(error.message);
+    const next = stages[col + 1]?.[1]?.[Math.floor(idx / 2)];
+    if (next && winner) {
+      const slot = idx % 2 === 0 ? "competitor_a_id" : "competitor_b_id";
+      await supabase.from("matches").update({ [slot]: winner.id }).eq("id", next.id);
+      toast.success(`${winner.name} avanza a ${next.round}`, { description: "Llaves y ranking actualizados en vivo." });
+    } else {
+      toast.success(`🏆 ${winner?.name} gana ${m.round}`, { description: "Ranking oficial actualizado." });
+    }
+    void loadMatches(eventId);
+  }
+
   if (!isSupabaseConfigured) return <SetupNotice />;
   const event = events.find((e) => e.id === eventId);
 
@@ -121,9 +144,18 @@ export function BracketView() {
                   <span className="h-3 w-1 bg-brand" /> {stage}
                 </p>
                 <div className="flex flex-1 flex-col justify-around gap-4">
-                  {list.map((m) => (
+                  {list.map((m, idx) => (
                     <div key={m.id} className="relative">
                       <MatchCard match={m} votes={votes} />
+                      {m.status === "live" && (
+                        <button
+                          type="button"
+                          onClick={() => closeAndAdvance(m, col, idx)}
+                          className="mt-2 w-full rounded-lg bg-brand px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-zinc-950 transition hover:bg-brand-hover"
+                        >
+                          Cerrar batalla y avanzar ganador →
+                        </button>
+                      )}
                       {col < stages.length - 1 && (
                         <span className="absolute -right-6 top-1/2 h-px w-6 bg-zinc-300" aria-hidden />
                       )}

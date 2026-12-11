@@ -4,6 +4,8 @@ export interface EventConfig {
   criteria: string[];
   max_score: number;
   format?: string;
+  /** Peso % por criterio (suma 100). Opcional. */
+  weights?: Record<string, number>;
 }
 
 export interface EventRow {

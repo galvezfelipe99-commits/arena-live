@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { CirclePlay, Flag, Plus, RotateCcw, Save, Settings2, Swords, UserPlus } from "lucide-react";
+import { toast } from "sonner";
 import { MATCH_SELECT, isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { DISCIPLINES, disciplineLabel, normalizeConfig } from "@/lib/disciplines";
 import type { Competitor, EventRow, MatchStatus, MatchWithRelations } from "@/lib/types";
@@ -119,6 +120,12 @@ export function AdminPanel() {
         criteria,
         max_score: Math.max(1, Number(form.maxScore) || 10),
         format: DISCIPLINES[discipline]?.config.format ?? "1vs1",
+        weights: Object.fromEntries(
+          criteria.map((k) => [
+            k,
+            DISCIPLINES[discipline]?.config.weights?.[k] ?? Math.round(100 / criteria.length),
+          ]),
+        ),
       },
     };
     setBusy(true);
@@ -250,6 +257,38 @@ export function AdminPanel() {
             <CardDescription>Plantillas de criterios por disciplina; puedes editarlas libremente.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-600">Plantillas · 1 clic</p>
+              <div className="flex flex-wrap gap-1.5">
+                {Object.entries(DISCIPLINES).map(([key, d]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => {
+                      onDisciplineChange(key);
+                      toast.success(`Plantilla ${d.label} aplicada`, { description: "Guarda para publicarla en vivo." });
+                    }}
+                    className={
+                      form.discipline === key
+                        ? "rounded-md border border-brand bg-brand px-2.5 py-1 text-xs font-bold text-zinc-950"
+                        : "rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-xs font-semibold text-zinc-700 hover:border-zinc-400"
+                    }
+                  >
+                    {d.label}
+                  </button>
+                ))}
+              </div>
+              {DISCIPLINES[form.discipline]?.config.weights && (
+                <div className="flex flex-wrap gap-1.5">
+                  {Object.entries(DISCIPLINES[form.discipline].config.weights ?? {}).map(([k, w]) => (
+                    <span key={k} className="rounded border border-zinc-200 bg-[#F7F8FA] px-2 py-0.5 font-mono text-[11px]">
+                      {k} <span className="font-semibold text-zinc-950">{w}%</span>
+                    </span>
+                  ))}
+                  <span className="rounded bg-brand-soft px-2 py-0.5 font-mono text-[11px] font-semibold">Σ 100%</span>
+                </div>
+              )}
+            </div>
             <Field label="Nombre">
               <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Ej. Copa Debate 2026" />
             </Field>

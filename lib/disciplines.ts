@@ -3,8 +3,40 @@ import type { EventConfig } from "./types";
 /** Plantillas de disciplina: demuestran que el mismo esquema sirve para cualquier competencia. */
 export const DISCIPLINES: Record<string, { label: string; config: EventConfig }> = {
   freestyle: {
-    label: "Freestyle",
-    config: { criteria: ["Flow", "Punchlines", "Puesta en escena"], max_score: 10, format: "1vs1" },
+    label: "Freestyle Rap",
+    config: {
+      criteria: ["Flow", "Punchlines", "Puesta en escena"],
+      max_score: 10,
+      format: "1vs1",
+      weights: { Flow: 40, Punchlines: 40, "Puesta en escena": 20 },
+    },
+  },
+  breakdance: {
+    label: "Breakdance 1v1",
+    config: {
+      criteria: ["Técnica", "Musicalidad", "Originalidad", "Ejecución"],
+      max_score: 10,
+      format: "1vs1",
+      weights: { Técnica: 30, Musicalidad: 25, Originalidad: 25, Ejecución: 20 },
+    },
+  },
+  skateboarding: {
+    label: "Skateboarding Street",
+    config: {
+      criteria: ["Dificultad", "Ejecución", "Estilo", "Uso del spot"],
+      max_score: 10,
+      format: "heat",
+      weights: { Dificultad: 35, Ejecución: 30, Estilo: 20, "Uso del spot": 15 },
+    },
+  },
+  pitch: {
+    label: "Pitch de Startups",
+    config: {
+      criteria: ["Problema", "Producto", "Mercado", "Equipo"],
+      max_score: 10,
+      format: "ronda",
+      weights: { Problema: 25, Producto: 35, Mercado: 25, Equipo: 15 },
+    },
   },
   debate: {
     label: "Debate",

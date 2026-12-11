@@ -129,7 +129,7 @@ export function LiveScoreboard() {
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
           <div className="min-w-0 space-y-5">
             {/* Tarjeta VS */}
-            <div className="relative overflow-hidden rounded-2xl border border-zinc-900 bg-[#09090B] text-white">
+            <div className="relative overflow-hidden rounded-2xl border border-gold/30 border-t-gold/60 bg-[#0C0F14] text-zinc-950 shadow-[0_0_60px_rgba(229,184,75,0.12)]">
               <div className="flex items-center justify-between border-b border-white/10 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400 sm:px-7">
                 <span>HUD · {match.round}</span>
                 <span className="flex items-center gap-1.5 text-brand">
@@ -140,7 +140,7 @@ export function LiveScoreboard() {
                 <FighterSide competitor={a} score={scoreA} leading={leader === a?.id} side="left" />
                 <div className="relative flex w-12 items-center justify-center sm:w-20">
                   <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-white/10" />
-                  <span className="relative -skew-x-12 bg-white px-2 py-1.5 font-display text-lg font-extrabold italic text-zinc-950 sm:px-3 sm:text-2xl">
+                  <span className="relative -skew-x-12 bg-gradient-to-br from-[#F6D365] via-[#D4AF37] to-[#B8860B] px-2 py-1.5 font-display text-lg font-bold italic text-ink sm:px-3 sm:text-3xl">
                     <span className="inline-block skew-x-12">VS</span>
                   </span>
                 </div>
@@ -298,9 +298,9 @@ function TugOfWar({ a, b, scoreA, scoreB }: { a: Competitor | null; b: Competito
           <span className="tabular-nums text-zinc-400">{pctB.toFixed(1)}%</span> {b?.name ?? "B"}
         </span>
       </div>
-      <div className="relative h-3 w-full overflow-hidden rounded-full bg-brand">
+      <div className="relative h-4 w-full overflow-hidden rounded-full bg-gradient-to-r from-[#F6D365] via-[#D4AF37] to-[#B8860B]">
         <motion.div
-          className="absolute inset-y-0 left-0 bg-zinc-200"
+          className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#10B981] to-[#3ECF8E]"
           initial={false}
           animate={{ width: `${pctA}%` }}
           transition={{ type: "spring", stiffness: 120, damping: 14 }}

@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 html,
 body {
-  background: #ffffff;
-  color: #09090b;
+  background: #050608;
+  color: #ffffff;
 }
 
 body {
@@ -18,4 +18,16 @@ body {
 
 input[type="range"] {
   accent-color: #3ecf8e;
+}
+
+/* Texto oscuro sobre verde para contraste (la escala zinc está invertida en el tema). */
+.bg-brand.text-zinc-950,
+.bg-brand .text-zinc-950,
+.bg-gold.text-zinc-950 {
+  color: #050608;
+}
+
+/* Números de telemetría siempre tabulares. */
+.font-mono {
+  font-variant-numeric: tabular-nums;
 }

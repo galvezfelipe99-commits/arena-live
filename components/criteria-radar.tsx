@@ -41,23 +41,23 @@ export function CriteriaRadar({
         {mounted && (
           <ResponsiveContainer width="100%" height="100%">
             <RadarChart data={data} outerRadius="70%">
-              <PolarGrid stroke="#e4e4e7" />
-              <PolarAngleAxis dataKey="criterio" tick={{ fontSize: 11, fill: "#3f3f46", fontFamily: "var(--font-mono)" }} />
+              <PolarGrid stroke="#2F3846" />
+              <PolarAngleAxis dataKey="criterio" tick={{ fontSize: 11, fill: "#94A3B8", fontFamily: "var(--font-mono)" }} />
               <PolarRadiusAxis domain={[0, max]} tick={false} axisLine={false} />
               <Radar
                 name={a?.name ?? "A"}
                 dataKey="A"
-                stroke="#09090b"
-                fill="#09090b"
-                fillOpacity={0.18}
+                stroke="#3ECF8E"
+                fill="#3ECF8E"
+                fillOpacity={0.3}
                 strokeWidth={2}
                 isAnimationActive
               />
               <Radar
                 name={b?.name ?? "B"}
                 dataKey="B"
-                stroke="#3ECF8E"
-                fill="#3ECF8E"
+                stroke="#E5B84B"
+                fill="#E5B84B"
                 fillOpacity={0.3}
                 strokeWidth={2}
                 isAnimationActive

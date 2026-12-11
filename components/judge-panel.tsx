@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { CheckCircle2, Minus, Plus, Send } from "lucide-react";
+import { toast } from "sonner";
 import { MATCH_SELECT, isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { disciplineLabel, normalizeConfig } from "@/lib/disciplines";
 import { sumScores } from "@/lib/scoring";
@@ -133,6 +134,8 @@ export function JudgePanel() {
     const { error } = await supabase.from("votes").upsert(rows, { onConflict: "match_id,competitor_id,judge_name" });
     setSending(false);
     setMessage(error ? { kind: "error", text: error.message } : { kind: "ok", text: "Votos enviados. El marcador ya se actualizó." });
+    if (error) toast.error("No se pudo enviar", { description: error.message });
+    else toast.success("Voto registrado en vivo", { description: "El HUD ya refleja tu tarjeta." });
   }
 
   if (!isSupabaseConfigured) return <SetupNotice />;

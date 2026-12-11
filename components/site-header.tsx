@@ -7,16 +7,16 @@ import { cn } from "@/lib/utils";
 
 const links = [
   { href: "/", label: "En Vivo", icon: Radio, live: true },
-  { href: "/ranking", label: "Ranking Mundial", icon: Trophy },
-  { href: "/bracket", label: "Llaves", icon: GitFork },
-  { href: "/judge", label: "Jurado", icon: Gavel },
-  { href: "/admin", label: "Admin", icon: LayoutDashboard },
+  { href: "/bracket", label: "Llaves (Auto)", icon: GitFork },
+  { href: "/ranking", label: "Ranking Oficial", icon: Trophy },
+  { href: "/judge", label: "Panel Jurado", icon: Gavel },
+  { href: "/admin", label: "Configurar Liga", icon: LayoutDashboard },
 ];
 
 export function SiteHeader() {
   const pathname = usePathname();
   return (
-    <header className="sticky top-0 z-20 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-20 bg-white/80 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4">
         <Link href="/" className="flex shrink-0 items-center gap-2">
           <span className="flex h-8 w-8 -skew-x-6 items-center justify-center rounded-md bg-zinc-950 text-brand">

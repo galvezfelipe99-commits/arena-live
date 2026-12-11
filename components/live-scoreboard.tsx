@@ -13,6 +13,9 @@ import { Badge, Card, CardContent, CardHeader, CardTitle, LiveBadge, StatusBadge
 import { SetupNotice } from "./setup-notice";
 import { MatchHistory } from "./match-history";
 import { Avatar, Flag } from "./competitor-id";
+import { Hero } from "./hero";
+import { CriteriaRadar } from "./criteria-radar";
+import { motion } from "framer-motion";
 
 export function LiveScoreboard() {
   const [match, setMatch] = useState<MatchWithRelations | null>(null);
@@ -88,6 +91,7 @@ export function LiveScoreboard() {
 
   return (
     <div className="space-y-5">
+      <Hero />
       {/* Franja superior estilo transmisión */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
@@ -125,12 +129,18 @@ export function LiveScoreboard() {
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
           <div className="min-w-0 space-y-5">
             {/* Tarjeta VS */}
-            <div className="relative overflow-hidden rounded-2xl border border-zinc-200 bg-white">
+            <div className="relative overflow-hidden rounded-2xl border border-zinc-900 bg-[#09090B] text-white">
+              <div className="flex items-center justify-between border-b border-white/10 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400 sm:px-7">
+                <span>HUD · {match.round}</span>
+                <span className="flex items-center gap-1.5 text-brand">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand" /> Live
+                </span>
+              </div>
               <div className="grid grid-cols-[1fr_auto_1fr]">
                 <FighterSide competitor={a} score={scoreA} leading={leader === a?.id} side="left" />
                 <div className="relative flex w-12 items-center justify-center sm:w-20">
-                  <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-zinc-200" />
-                  <span className="relative -skew-x-12 bg-zinc-950 px-2 py-1.5 font-display text-lg font-extrabold italic text-brand sm:px-3 sm:text-2xl">
+                  <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-white/10" />
+                  <span className="relative -skew-x-12 bg-white px-2 py-1.5 font-display text-lg font-extrabold italic text-zinc-950 sm:px-3 sm:text-2xl">
                     <span className="inline-block skew-x-12">VS</span>
                   </span>
                 </div>
@@ -138,6 +148,8 @@ export function LiveScoreboard() {
               </div>
               <TugOfWar a={a} b={b} scoreA={scoreA} scoreB={scoreB} />
             </div>
+
+            <CriteriaRadar votes={votes} criteria={config.criteria} max={config.max_score} a={a} b={b} />
 
             <AudiencePanel a={a} b={b} counts={audience.counts} total={audience.total} />
 
@@ -219,12 +231,12 @@ function FighterSide({
       className={cn(
         "relative flex min-w-0 flex-col gap-3 p-4 sm:p-7",
         right ? "items-end text-right" : "items-start text-left",
-        leading && "bg-gradient-to-b from-brand-soft to-white",
+        leading && "bg-gradient-to-b from-brand/15 to-transparent",
       )}
     >
       {leading && <span className="absolute inset-x-0 top-0 h-1 bg-brand" />}
       <div className={cn("flex items-center gap-3", right && "flex-row-reverse")}>
-        <Avatar competitor={competitor} size="xl" tone={leading ? "brand" : "dark"} />
+        <Avatar competitor={competitor} size="xl" tone={leading ? "brand" : "light"} />
         {leading && (
           <Badge variant="live" className="hidden sm:inline-flex">
             <Crown className="h-3 w-3" /> Lidera
@@ -232,20 +244,25 @@ function FighterSide({
         )}
       </div>
       <div className="min-w-0">
-        <div className={cn("flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-500", right && "justify-end")}>
+        <div
+          className={cn(
+            "flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-400",
+            right && "justify-end",
+          )}
+        >
           <Flag code={competitor?.country} />
           <span>{competitor?.country ?? "—"}</span>
         </div>
         <p className="truncate font-display text-2xl font-extrabold uppercase italic leading-none tracking-tight sm:text-5xl">
           {competitor?.name ?? "Por definir"}
         </p>
-        {competitor?.alias && <p className="mt-1 truncate text-sm text-zinc-500">“{competitor.alias}”</p>}
+        {competitor?.alias && <p className="mt-1 truncate text-sm text-zinc-400">“{competitor.alias}”</p>}
       </div>
       <div className={cn("relative flex items-end gap-2", right && "flex-row-reverse")}>
         <p
           key={bump?.key ?? 0}
           className={cn(
-            "font-display text-6xl font-extrabold tabular-nums leading-none tracking-tighter sm:text-8xl",
+            "font-mono text-6xl font-extrabold tabular-nums leading-none tracking-tighter sm:text-8xl",
             right ? "origin-right" : "origin-left",
             bump && "animate-pop",
           )}
@@ -271,26 +288,24 @@ function TugOfWar({ a, b, scoreA, scoreB }: { a: Competitor | null; b: Competito
   const pctA = total ? Math.round((scoreA / total) * 1000) / 10 : 50;
   const pctB = Math.round((100 - pctA) * 10) / 10;
   return (
-    <div className="border-t border-zinc-200 bg-zinc-50 px-4 py-4 sm:px-7">
-      <div className="mb-2 flex items-center justify-between font-display text-xs font-extrabold uppercase tracking-wider">
+    <div className="border-t border-white/10 bg-white/[0.03] px-4 py-4 sm:px-7">
+      <div className="mb-2 flex items-center justify-between font-mono text-[11px] font-semibold uppercase tracking-[0.15em]">
         <span className="truncate">
-          {a?.name ?? "A"} <span className="tabular-nums text-zinc-500">{pctA}%</span>
+          {a?.name ?? "A"} <span className="tabular-nums text-zinc-400">{pctA.toFixed(1)}%</span>
         </span>
-        <span className="hidden text-[10px] text-zinc-400 sm:inline">Dominio del marcador</span>
+        <span className="hidden text-[10px] tracking-[0.2em] text-zinc-500 sm:inline">Dominio · Tug-of-War</span>
         <span className="truncate text-right">
-          <span className="tabular-nums text-zinc-500">{pctB}%</span> {b?.name ?? "B"}
+          <span className="tabular-nums text-zinc-400">{pctB.toFixed(1)}%</span> {b?.name ?? "B"}
         </span>
       </div>
-      <div className="relative h-4 w-full overflow-hidden rounded-full bg-brand">
-        <div
-          className="absolute inset-y-0 left-0 bg-zinc-950 transition-[width] duration-700 ease-out"
-          style={{ width: `${pctA}%` }}
+      <div className="relative h-3 w-full overflow-hidden rounded-full bg-brand">
+        <motion.div
+          className="absolute inset-y-0 left-0 bg-zinc-200"
+          initial={false}
+          animate={{ width: `${pctA}%` }}
+          transition={{ type: "spring", stiffness: 120, damping: 14 }}
         />
-        <div
-          className="absolute inset-y-[-2px] w-1.5 -translate-x-1/2 rounded-full bg-white shadow ring-1 ring-zinc-300 transition-[left] duration-700 ease-out"
-          style={{ left: `${pctA}%` }}
-        />
-        <div className="absolute inset-y-0 left-1/2 w-px bg-white/60" />
+        <div className="absolute inset-y-0 left-1/2 w-px bg-zinc-950/40" />
       </div>
     </div>
   );
@@ -304,6 +319,7 @@ interface FeedItem {
   who: string;
   target: string;
   value?: number;
+  detail?: string;
 }
 
 function LiveFeed({
@@ -326,6 +342,9 @@ function LiveFeed({
       who: v.judge_name,
       target: nameOf(v.competitor_id),
       value: Number(v.total),
+      detail: Object.entries(v.scores ?? {})
+        .map(([k, n]) => `${k.slice(0, 5)}:${n}`)
+        .join(" · "),
     })),
     ...audience.map((v) => ({
       id: `a-${v.id}`,
@@ -342,7 +361,7 @@ function LiveFeed({
     <Card className="h-fit lg:sticky lg:top-20">
       <CardHeader className="flex-row items-center justify-between border-b border-zinc-200 pb-3">
         <CardTitle className="flex items-center gap-2 text-sm uppercase tracking-wider">
-          <Activity className="h-4 w-4" /> Live Feed
+          <Activity className="h-4 w-4" /> <span className="font-mono text-[11px] tracking-[0.2em]">Stream de telemetría</span>
         </CardTitle>
         <span className="relative flex h-2 w-2">
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-75" />
@@ -364,12 +383,13 @@ function LiveFeed({
                 >
                   {it.kind === "judge" ? <Gavel className="h-3.5 w-3.5" /> : <Heart className="h-3.5 w-3.5" />}
                 </span>
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1 font-mono text-xs">
                   <p className="truncate">
                     <span className="font-semibold">{it.who}</span> <span className="text-zinc-400">→</span>{" "}
                     <span className="font-semibold">{it.target}</span>
                   </p>
-                  <p className="font-mono text-[11px] text-zinc-500">
+                  {it.detail && <p className="truncate text-[10px] text-zinc-500">{it.detail}</p>}
+                  <p className="font-mono text-[10px] tracking-wider text-zinc-400">
                     {new Date(it.at).toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
                   </p>
                 </div>

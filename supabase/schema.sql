@@ -1,13 +1,13 @@
-﻿-- =====================================================================
--- Arena Live â€” esquema universal de competencias + votaciÃ³n en vivo
--- Copiar y pegar completo en Supabase â†’ SQL Editor â†’ Run.
--- Es idempotente: se puede ejecutar mÃ¡s de una vez.
+-- =====================================================================
+-- Arena Live — esquema universal de competencias + votación en vivo
+-- Copiar y pegar completo en Supabase → SQL Editor → Run.
+-- Es idempotente: se puede ejecutar más de una vez.
 -- =====================================================================
 
 create extension if not exists "pgcrypto";
 
 -- ---------------------------------------------------------------------
--- EVENTS: una competencia. La disciplina y las reglas de puntuaciÃ³n
+-- EVENTS: una competencia. La disciplina y las reglas de puntuación
 -- viven en `config` (jsonb) para soportar cualquier formato.
 --   config = { "criteria": ["Flow", ...], "max_score": 10, "format": "1vs1" }
 -- ---------------------------------------------------------------------
@@ -73,8 +73,8 @@ create index if not exists votes_match_id_idx on public.votes(match_id);
 create index if not exists votes_competitor_id_idx on public.votes(competitor_id);
 
 -- ---------------------------------------------------------------------
--- AUDIENCE_VOTES: voto del pÃºblico (1 por persona y batalla, cambiable).
--- voter_id es un id anÃ³nimo guardado en el navegador del votante.
+-- AUDIENCE_VOTES: voto del público (1 por persona y batalla, cambiable).
+-- voter_id es un id anónimo guardado en el navegador del votante.
 -- ---------------------------------------------------------------------
 create table if not exists public.audience_votes (
   id             uuid primary key default gen_random_uuid(),
@@ -88,7 +88,7 @@ create index if not exists audience_votes_match_id_idx on public.audience_votes(
 create index if not exists audience_votes_competitor_id_idx on public.audience_votes(competitor_id);
 
 -- ---------------------------------------------------------------------
--- updated_at automÃ¡tico
+-- updated_at automático
 -- ---------------------------------------------------------------------
 create or replace function public.set_updated_at()
 returns trigger
@@ -139,8 +139,8 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------
--- RLS â€” POLÃTICAS ABIERTAS SOLO PARA LA DEMO.
--- Cualquiera con la anon key puede leer/escribir. Antes de producciÃ³n,
+-- RLS — POLÍTICAS ABIERTAS SOLO PARA LA DEMO.
+-- Cualquiera con la anon key puede leer/escribir. Antes de producción,
 -- restringir escritura a usuarios autenticados con rol de jurado/admin.
 -- ---------------------------------------------------------------------
 alter table public.events      enable row level security;
@@ -167,13 +167,13 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------
--- SEED: batalla de Freestyle de demostraciÃ³n
+-- SEED: batalla de Freestyle de demostración
 -- ---------------------------------------------------------------------
 insert into public.events (id, name, discipline, description, config) values
   ('11111111-1111-4111-8111-111111111111',
-   'Batalla de Gallos â€” Demo Supabase',
+   'ARENA OS Open — Gran Final en Vivo',
    'freestyle',
-   'Torneo 1vs1 de freestyle. Tres jurados puntÃºan cada MC por criterio.',
+   'Torneo 1vs1 de freestyle. Tres jurados puntúan cada MC por criterio.',
    '{"criteria": ["Flow", "Punchlines", "Puesta en escena"], "max_score": 10, "format": "1vs1"}'::jsonb)
 on conflict (id) do nothing;
 
@@ -181,7 +181,7 @@ insert into public.competitors (id, event_id, name, alias) values
   ('22222222-2222-4222-8222-000000000001', '11111111-1111-4111-8111-111111111111', 'Kairo',  'El Arquitecto'),
   ('22222222-2222-4222-8222-000000000002', '11111111-1111-4111-8111-111111111111', 'Nova',   'La Tormenta'),
   ('22222222-2222-4222-8222-000000000003', '11111111-1111-4111-8111-111111111111', 'Zeta',   'Doble Filo'),
-  ('22222222-2222-4222-8222-000000000004', '11111111-1111-4111-8111-111111111111', 'LÃ­rika', 'Pluma Fina')
+  ('22222222-2222-4222-8222-000000000004', '11111111-1111-4111-8111-111111111111', 'Lírika', 'Pluma Fina')
 on conflict (id) do nothing;
 
 insert into public.matches (id, event_id, round, competitor_a_id, competitor_b_id, status) values
